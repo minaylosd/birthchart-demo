@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
+import WidgetInfo from "./components/section/WidgetInfo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,8 +29,22 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+      data-scroll-behavior="smooth">
+      <body className="min-h-full lg:max-h-screen flex flex-col">
+        <div className="lg:py-5 flex flex-col gap-0 lg:h-screen w-full 2xl:max-w-screen-2xl mx-auto">
+          <Header />
+          <main className="px-0 md:px-10 pt-18 lg:pt-5 grow flex flex-col items-center justify-center">
+            <div
+              className="relative flex flex-col w-full grow h-full">
+              <div className="md:rounded-tl-[45px] md:rounded-tr-[15px] md:rounded-br-[45px] md:rounded-bl-[15px] rounded-tl-[30px] rounded-tr-[30px] rounded-br-none rounded-bl-none -bg-[#9B89FF] bg-[#0F1216] absolute inset-0 w-full h-fit flex grow flex-col md:grid grid-cols-2 2xl:grid-cols-3 md:gap-x-10 px-4 md:px-10 py-10 md:mt-0 shadow-xl lg:shadow-none">
+                {children}
+                <WidgetInfo />
+              </div>
+            </div>
+          </main>
+          <Footer />
+        </div>
+      </body>
     </html>
   );
 }

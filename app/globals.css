@@ -1,26 +1,241 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Metamorphous";
+  src:
+    local("Metamorphous"),
+    url("/fonts/Metamorphous-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Manrope";
+  src:
+    local("Manrope"),
+    url("/fonts/Manrope-ExtraLight.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src:
+    local("DM Sans"),
+    url("/fonts/dm-sans-extra-light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Neue Metana Next Semibold";
+  src: url("/fonts/NeueMetanaNext-SemiBold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Neue Metana Next Outline Black";
+  src: url("/fonts/NeueMetanaNextOutline-Black.otf") format("opentype");
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-standard: "Inter", sans-serif;
+  --font-main: "Manrope";
+  --font-display: "Metamorphous";
+  --font-main-var: "DM Sans";
+  --font-metana: "Neue Metana Next Semibold";
+  --font-metana-outline: "Neue Metana Next Outline Black";
+
+  font-family: var(--font-main);
+  line-height: 1.5;
+  font-weight: 400;
+  font-style: normal;
+
+  --size-2xl: 2.5rem;
+  --size-xl: 2.25rem;
+  --size-lg: 2rem;
+  --size-md: 1.5rem;
+  --size-sm: 1.25rem;
+  --size-xs: 0.875rem;
+  --size-xxs: 0.75rem;
+
+  /* --background: #121212; */
+  /* --background: rgb(15, 18, 22); */
+  --background: #2b2b2b;
+  --background-light: rgb(15, 20, 26);
+  --background-shade: rgb(12, 14, 16);
+  --orange: #ff8a22;
+  --green: #12d861;
+  --yellow: #f1ff48;
+  --purple: #6d1dba;
+  --pink: #f56ebd;
+
+  color: white;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+} */
+
+.font-metana {
+  font-family: var(--font-metana);
+}
+
+.font-metana-outline {
+  font-family: var(--font-metana-outline);
+}
+
+.font-main {
+  font-family: var(--font-main);
+}
+
+.font-main-var {
+  font-family: var(--font-main-var);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-standard {
+  font-family: var(--font-standard);
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #2b2b2b;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+main {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* padding-top: 64px; */
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  /* background-color: #1a1a1a; */
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+#app {
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.info-h3 {
+  padding: 0;
+}
+
+.info-zodiac-icon {
+  width: 25px;
+  transform: translateY(4px);
+}
+
+.info-deg {
+  font-family: var(--font-main-var);
+  font-size: var(--size-xs);
+  font-weight: 200;
+}
+
+.info-type {
+  font-size: var(--size-sm);
+}
+
+.info-aspect {
+  font-size: var(--size-xs);
+}
+
+.info-aspect-icon {
+  width: 16px;
+}
+
+.aspect-type-font-big {
+  font-size: var(--size-sm);
+}
+
+.info-close-btn {
+  position: absolute;
+  background-color: transparent;
+  color: #fff;
+  top: 0;
+  right: 8px;
+  font-family: var(--font-display);
+}
+
+
+.city-wrapper input:not(:placeholder-shown) + .cross-btn {
+  display: block;
+}
+
+.cross-btn {
+  display: none;
+  width: 32px;
+  height: 32px;
+  background-image: url("/cross2.svg");
+  background-size: cover;
+  cursor: pointer;
+}
+
+/* loader animation styles */
+.star-a {
+  transform-origin: center center;
+  animation: spin 2s cubic-bezier(0.54, 0.1, 0.26, 0.83) infinite reverse;
+}
+
+.star-b {
+  transform-origin: center center;
+  animation: spin 2s cubic-bezier(0.54, 0.1, 0.26, 0.83) infinite reverse;
+  animation-delay: 40ms;
+}
+
+.star-c {
+  transform-origin: center center;
+  animation: spin 2s cubic-bezier(0.54, 0.1, 0.26, 0.83) infinite reverse;
+  animation-delay: 80ms;
+}
+
+.star-d {
+  transform-origin: center center;
+  animation: spin 2s cubic-bezier(0.54, 0.1, 0.26, 0.83) infinite reverse;
+  animation-delay: 120ms;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
