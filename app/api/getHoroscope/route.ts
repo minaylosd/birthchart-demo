@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
     const apiData = await response.json();
     const calculatedData = prepareData(apiData.data);
 
-    return NextResponse.json({ calculatedData });
+    return NextResponse.json(calculatedData);
   } catch (error) {
     console.error(error);
 
