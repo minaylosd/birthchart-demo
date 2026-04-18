@@ -107,9 +107,7 @@ const CityInput = ({
     } = {
       latitude: cities[i].geometry.lat.toString(),
       longitude: cities[i].geometry.lng.toString(),
-      timezone: convertTimeZoneFormat(
-        cities[i].annotations.timezone.offset_string,
-      ),
+      timezone: convertTimeZoneFormat(cities[i].annotations.timezone.offset_string),
     };
 
     setCity(cityName);
