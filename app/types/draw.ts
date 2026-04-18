@@ -24,9 +24,9 @@ interface popupControls {
   storedData: any;
   open: () => void;
   close: () => void;
-  aspects: any;
-  zodiac: any;
-  aspectsSymbols: any;
+  aspects: NodeListOf<Element> | null;
+  zodiac: string | null;
+  aspectsSymbols: Record<string, string> | null;
 }
 
 export type { radiuses, nodes, popupControls };
