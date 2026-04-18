@@ -33,7 +33,6 @@ const ChartForm = ({ value, onChange }: { value: calculatedChartData | null; onC
     e.preventDefault();
     getHoroscope(form)
       .then((data) => {
-        console.log("Horoscope data:", data);
         onChange(data);
       })
       .catch((error) => {
@@ -45,7 +44,6 @@ const ChartForm = ({ value, onChange }: { value: calculatedChartData | null; onC
     const { date, time, latitude, longitude, timezone } = form;
     setIsFormFilled(!!date && !!time && !!latitude && !!longitude && !!timezone);
     setIsCityFilled(!!latitude && !!longitude && !!timezone);
-    console.log("Form state updated:", form);
   }, [form]);
 
   return (
