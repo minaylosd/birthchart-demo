@@ -150,4 +150,4 @@ interface calculatedChartData {
   zodiac: zodiacSign[];
 }
 
-export type { horoscopeApiResponse, calculatedChartData, zodiacSign, calculatedAstros, calculatedAxes };
+export type { horoscopeApiResponse, calculatedChartData, zodiacSign, calculatedPlanet, calculatedAstros, calculatedAxes, calculatedPositionSign };
