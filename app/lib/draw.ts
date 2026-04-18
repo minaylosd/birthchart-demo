@@ -7,6 +7,7 @@ import {
   calculatedPositionSign,
 } from "../types/horoscope";
 import { radiuses, nodes } from "../types/draw";
+import { popupControls } from "../types/draw";
 
 const aspectsColors = {
   conjunction: "#6D1DBA",
@@ -262,7 +263,8 @@ function drawPlanets(
   svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
   planets: calculatedAstros,
   radiuses: radiuses,
-  popupControls: any,
+  popupControls: popupControls,
+  setPopupControls: React.Dispatch<React.SetStateAction<popupControls>>,
   zodiacSigns: zodiacSign[],
 ) {
   const strokeColor = "#ffffff";
@@ -316,7 +318,7 @@ function drawPlanets(
 
     // TO DO: prevent overlapping
   }
-  renderPlanetIcons(svg, nodes, iconSize, radiuses, popupControls, zodiacSigns);
+  renderPlanetIcons(svg, nodes, iconSize, radiuses, popupControls, setPopupControls, zodiacSigns);
 }
 
 function renderPlanetIcons(
@@ -324,7 +326,8 @@ function renderPlanetIcons(
   nodes: nodes[],
   iconSize: number,
   radiuses: radiuses,
-  popupControls: any,
+  popupControls: popupControls,
+  setPopupControls: React.Dispatch<React.SetStateAction<popupControls>>,
   zodiacSigns: zodiacSign[],
 ) {
   nodes.forEach((node) => {
@@ -361,7 +364,7 @@ function renderPlanetIcons(
         const dataString = this.getAttribute("data-planet-info");
         if (!dataString) return;
         const storedData = JSON.parse(dataString);
-        popupControls.storedData = storedData;
+        setPopupControls((prev) => ({ ...prev, storedData }));
         // Check if there are already selected planets and reverse their state
         reversePlanetSelection();
 
@@ -379,13 +382,12 @@ function renderPlanetIcons(
           .on("start", function () {
             const zodiacNum = storedData.sign - 1;
             const zodiac = zodiacSigns[zodiacNum].name;
-            popupControls.zodiac = zodiac;
+            setPopupControls((prev) => ({ ...prev, zodiac }));
 
             const aspects = document.querySelectorAll(
               `[aspect-planets*="${storedData.name}"]`,
             );
-            popupControls.aspects = Array.from(aspects);
-            popupControls.aspectsSymbols = aspectsSymbols;
+            setPopupControls((prev) => ({ ...prev, aspects, aspectsSymbols }));
             popupControls.open();
           });
       });
@@ -425,7 +427,7 @@ function drawAspects(
       const radians1 = (longitude - 90) * (Math.PI / 180);
       const x1 = radiuses.CX + (radiuses.aspectR - 6) * Math.cos(radians1);
       const y1 = radiuses.CY - (radiuses.aspectR - 6) * Math.sin(radians1);
-      
+
       // render aspect lines, save data to data attributes
       aspectList.forEach((aspect) => {
         const aspectName = aspect.name;
@@ -457,7 +459,8 @@ function drawNatalChart(
   data: calculatedChartData,
   svgRef: SVGSVGElement,
   widthS: number | undefined,
-  popupControls: any,
+  popupControls: popupControls,
+  setPopupControls: React.Dispatch<React.SetStateAction<popupControls>>,
 ) {
   const width = widthS || window.innerWidth;
   const svg = d3.select(svgRef);
@@ -482,7 +485,7 @@ function drawNatalChart(
 
   // draw aspects circle to cover all axes and free up space for drawing aspects
   drawCircle(svg, radiuses.CX, radiuses.CY, radiuses.aspectR, "aspects-circle");
-  drawPlanets(svg, data.astros, radiuses, popupControls, data.zodiac);
+  drawPlanets(svg, data.astros, radiuses, popupControls, setPopupControls, data.zodiac);
   drawAspects(svg, data, radiuses);
 }
 
